@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head><title>Customers</title>
+<link rel="stylesheet" href="/static/style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<div class="navbar">👥 {{ business[0] }} — Customers</div>
+<div class="container">
+  <div class="card">
+    <table>
+      <tr><th>ID</th><th>Name</th><th>Type</th><th>Balance</th></tr>
+      {% for c in customers %}
+      <tr>
+        <td>{{ c[0] }}</td>
+        <td>{{ c[1] }}</td>
+        <td>{{ c[3] }}</td>
+        <td>KES {{ "%.0f"|format(c[4]) }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <a href="/business/{{ bid }}/add_customer" class="btn">+ Add Customer</a>
+    <a href="/business/{{ bid }}" class="btn" style="background:#666">← Back</a>
+  </div>
+</div>
+</body>
+</html>

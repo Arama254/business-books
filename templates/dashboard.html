@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head><title>{{ business[0] }}</title>
+<link rel="stylesheet" href="/static/style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<div class="navbar">📚 {{ business[0] }}</div>
+<div class="container">
+  <div class="grid">
+    <div class="card stat">
+      <p>Customers</p>
+      <h3>{{ total_customers }}</h3>
+    </div>
+    <div class="card stat">
+      <p>Total Owed</p>
+      <h3>KES {{ "%.0f"|format(total_balance) }}</h3>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Recent Transactions</h2>
+    <table>
+      <tr><th>Customer</th><th>Amount</th><th>Type</th><th>Date</th></tr>
+      {% for r in recent %}
+      <tr>
+        <td>{{ r[0] }}</td>
+        <td>KES {{ r[1] }}</td>
+        <td>{{ r[2] }}</td>
+        <td>{{ r[3] }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <a href="/business/{{ bid }}/customers" class="btn">👥 Customers</a>
+    <a href="/business/{{ bid }}/transaction" class="btn btn-blue">💳 Transaction</a>
+    <a href="/business/{{ bid }}/report?threshold=0" class="btn btn-red">📊 Report</a>
+    <a href="/" class="btn" style="background:#666">🏠 Home</a>
+  </div>
+</div>
+</body>
+</html>

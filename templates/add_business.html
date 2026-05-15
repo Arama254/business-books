@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head><title>Add Business</title>
+<link rel="stylesheet" href="/static/style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<div class="navbar">🏢 Add Business</div>
+<div class="container">
+  <div class="card">
+    <form method="POST">
+      <div class="form-group">
+        <label>Business Name</label>
+        <input name="name" required>
+      </div>
+      <div class="form-group">
+        <label>Type</label>
+        <select name="type">
+          <option>Retail Shop</option>
+          <option>Wholesale</option>
+          <option>Phone Repair</option>
+          <option>Club</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Owner Name</label>
+        <input name="owner" required>
+      </div>
+      <div class="form-group">
+        <label>Phone</label>
+        <input name="phone" required>
+      </div>
+      <button type="submit" class="btn">Save Business</button>
+    </form>
+  </div>
+</div>
+</body>
+</html>

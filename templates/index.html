@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head><title>Business Books</title>
+<link rel="stylesheet" href="/static/style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<div class="navbar">📚 Business Books</div>
+<div class="container">
+  <div class="card">
+    <h2>My Businesses</h2>
+    {% for b in businesses %}
+    <div style="padding:10px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <strong>{{ b[1] }}</strong><br>
+        <small>{{ b[2] }} — {{ b[3] }}</small>
+      </div>
+      <a href="/business/{{ b[0] }}" class="btn">Open</a>
+    </div>
+    {% endfor %}
+  </div>
+  <a href="/add_business" class="btn">+ Add Business</a>
+</div>
+</body>
+</html>

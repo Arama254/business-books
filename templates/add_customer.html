@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head><title>Add Customer</title>
+<link rel="stylesheet" href="/static/style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<div class="navbar">➕ Add Customer</div>
+<div class="container">
+  <div class="card">
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    <form method="POST">
+      <div class="form-group">
+        <label>Customer ID</label>
+        <input name="customer_id" placeholder="e.g. C010" required>
+      </div>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input name="name" required>
+      </div>
+      <div class="form-group">
+        <label>Phone</label>
+        <input name="phone" placeholder="0712345678" required>
+      </div>
+      <div class="form-group">
+        <label>Business Type</label>
+        <select name="business_type">
+          <option>Retail Shop</option>
+          <option>Wholesale</option>
+          <option>Phone Repair</option>
+          <option>Club</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Opening Balance (KES)</label>
+        <input name="balance" type="number" step="0.01" required>
+      </div>
+      <div class="form-group">
+        <label>Date</label>
+        <input name="date" type="date" required>
+      </div>
+      <button type="submit" class="btn">Save Customer</button>
+    </form>
+  </div>
+</div>
+</body>
+</html>

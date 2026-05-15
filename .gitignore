@@ -1,0 +1,40 @@
+# Database & backups
+*.db
+*.db-shm
+*.db-wal
+
+# Environment variables
+.env
+.env.*
+
+# ngrok
+ngrok
+*.tgz
+ngrok-*
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+venv/
+env/
+
+# Reports & exports (generated at runtime)
+*.xlsx
+*.csv
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Debug/temp scripts
+debug_token.py
+simulate_payment.py
+fix_input.py
+fix_customer_pk.py
+seed_transactions.py
